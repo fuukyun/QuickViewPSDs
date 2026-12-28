@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickViewPSDs: xem nhanh nhiều file PSD</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>QuickViewPSDs</h1>
+    <p id="status" role="status"></p>
+    <div class="actions">
+      <button id="clear" type="button" hidden>Xóa hết</button>
+      <button id="pickFolder" type="button">Chọn thư mục</button>
+      <button id="pickFiles" type="button" class="primary">Chọn file PSD</button>
+    </div>
+    <input id="files" type="file" accept=".psd,.psb" multiple hidden aria-label="Chọn file PSD">
+    <input id="folder" type="file" webkitdirectory hidden aria-label="Chọn thư mục">
+  </header>
+
+  <main>
+    <section id="empty">
+      <h2>Kéo file PSD hoặc cả thư mục vào đây</h2>
+      <p>Mỗi file tối đa 100 MB. Ảnh được đọc ngay trong trình duyệt, không tải lên đâu cả.</p>
+    </section>
+    <ul id="sheet" aria-label="Các file PSD"></ul>
+  </main>
+
+  <dialog id="viewer" aria-labelledby="viewName">
+    <div class="bar">
+      <div class="title">
+        <h2 id="viewName"></h2>
+        <p id="viewMeta"></p>
+      </div>
+      <button id="close" type="button">Đóng</button>
+    </div>
+    <div id="stage">
+      <canvas id="canvas" role="img"></canvas>
+      <p id="viewMessage" role="status"></p>
+    </div>
+    <div class="bar tools">
+      <div class="group">
+        <button id="prev" type="button">Trước</button>
+        <button id="next" type="button">Sau</button>
+      </div>
+      <div class="group">
+        <button id="zoomOut" type="button" aria-label="Thu nhỏ">−</button>
+        <output id="zoom" aria-label="Mức phóng"></output>
+        <button id="zoomIn" type="button" aria-label="Phóng to">+</button>
+        <button id="fit" type="button">Vừa khung</button>
+        <button id="actual" type="button">100%</button>
+      </div>
+      <div class="group">
+        <label for="backdrop">Nền</label>
+        <select id="backdrop">
+          <option value="checker">Ca rô</option>
+          <option value="white">Trắng</option>
+          <option value="black">Đen</option>
+        </select>
+        <button id="save" type="button">Lưu PNG</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="decoder.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
